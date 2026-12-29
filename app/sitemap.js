@@ -4,7 +4,7 @@ import { CATEGORIAS, SITIO } from "@/lib/blog/config";
 import { listarPublicados } from "@/lib/blog/consultas";
 
 /* Páginas fijas: agrega aquí las que crees a mano, solo si ya existen */
-const PAGINAS = ["", "/reparacion-solidaria"];
+const PAGINAS = ["", "/donar-computadores", "/mantenimiento-de-computadores-a-domicilio"];
 
 export default async function sitemap() {
   const blogs = await listarPublicados();

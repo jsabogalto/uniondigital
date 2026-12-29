@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import DonateButton from "@/components/DonateButton/DonateButton";
 import MapaDireccion from "@/components/FormularioDonacion/MapaDireccion";
 import { STICKER_ICONS } from "@/components/Icons/Icons";
+import { recibirEnMantenimiento } from "@/lib/diagnostico";
 import { roughLines } from "@/lib/rough";
 import { COLORS, MOTION, PRESETS } from "@/lib/tokens";
 import { MARCAS, MEJORAS, SERVICIOS, SIN_MARCA, enviarReparacion, nuevaSolicitud, validarPaso } from "@/lib/reparacion";
@@ -220,6 +221,17 @@ export default function HeroReparacion({ lista = LISTA }) {
     });
     return () => ctx.revert();
   }, [pantalla]);
+
+  /* Quien viene del diagnóstico gratis empieza con el servicio elegido */
+  useEffect(() => {
+    const cuadro = requestAnimationFrame(() => {
+      const previo = recibirEnMantenimiento();
+      if (!SERVICIOS[previo?.servicio]) return;
+      setDatos((d) => ({ ...d, servicio: previo.servicio, dano: previo.dano }));
+      setIndice(0);
+    });
+    return () => cancelAnimationFrame(cuadro);
+  }, []);
 
   const elegir = (id) => {
     direccionRef.current = 1;

@@ -1,6 +1,8 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import Publicacion from "@/components/Blog/Publicacion";
 import TarjetaBlog from "@/components/Blog/TarjetaBlog";
+import Efectos from "@/components/Inicio/Efectos";
+import Seccion from "@/components/ui/Seccion";
 import { buscarPublicado, listarPublicados } from "@/lib/blog/consultas";
 import { crearContenido } from "@/lib/blog/fabrica";
 
@@ -27,22 +29,21 @@ export default async function BlogDetallePage({ params }) {
   const relacionados = [...otros.filter((b) => b.categoria === blog.categoria), ...otros.filter((b) => b.categoria !== blog.categoria)].slice(0, 3);
 
   return (
-    <div className="container-site py-10 text-tinta md:py-14">
+    <main className="tema-ud overflow-x-clip">
       <script
         type="application/ld+json"
         // "<" escapado: ningún texto del blog puede cerrar la etiqueta script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contenido.datosEstructurados()).replace(/</g, "\\u003c") }}
       />
       <Publicacion contenido={contenido} />
-
       {relacionados.length > 0 && (
-        <section aria-labelledby="relacionados" className="mt-16">
-          <h2 id="relacionados" className="text-h2">Sigue leyendo</h2>
-          <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {relacionados.map((b) => <li key={b._id}><TarjetaBlog blog={b} as="h3" /></li>)}
+        <Seccion id="relacionados" titulo="Sigue leyendo" className="font-ud text-negro">
+          <ul className={`mt-8 grid gap-6 lg:gap-8 ${relacionados.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
+            {relacionados.map((b) => <li key={b._id} className="min-w-0"><TarjetaBlog blog={b} as="h3" forma="alta" /></li>)}
           </ul>
-        </section>
+        </Seccion>
       )}
-    </div>
+      <Efectos />
+    </main>
   );
 }

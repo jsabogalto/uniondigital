@@ -147,7 +147,7 @@ function Barra({ editor, blogId }) {
                 if (e.key === "Enter") { e.preventDefault(); aplicarEnlace(); }
                 if (e.key === "Escape") setEnlace(null);
               }}
-              placeholder="/reparacion-solidaria o https://…"
+              placeholder="/mantenimiento-de-computadores-a-domicilio o https://…"
               className="min-w-0 flex-1 basis-56 text-body"
             />
             <Boton etiqueta="Aplicar enlace" onClick={aplicarEnlace}>{enlace.trim() ? "Aplicar" : "Quitar"}</Boton>

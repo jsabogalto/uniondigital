@@ -1,7 +1,6 @@
-import { Asap, Patua_One } from "next/font/google";
-import { preload } from "react-dom";
-import Navbar from "@/components/Navbar/Navbar";
-import Footer from "@/components/Footer/Footer";
+import { Asap, Caveat, Patua_One, Space_Grotesk, Space_Mono } from "next/font/google";
+import Navbar from "@/components/Navbar/NavBarra";
+import Footer from "@/components/Footer/Pie";
 import SmoothScroll from "@/components/SmoothScroll/SmoothScroll";
 import { LOGO, SITIO } from "@/lib/blog/config";
 import "./cursors.css";
@@ -21,19 +20,21 @@ const patua = Patua_One({
   display: "swap",
 });
 
-// Cursores personalizados: se piden junto con el HTML, antes de que cargue el CSS
-const CURSORS = ["cursor-default", "cursor-pointer", "cursor-text"];
+// Guía nueva: Space Grotesk para todo, Space Mono para etiquetas técnicas y Caveat para anotaciones
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
+const mono = Space_Mono({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-space-mono", display: "swap", preload: false });
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap", preload: false });
 
 /* ── Lo que leen Google, las IA y las redes ──────────────────────
-   Una página con su propio "metadata" (blog, reparación…) reemplaza el título y la descripción */
-const TITULO = "Donar computadores para los niños en Bogotá | Unión Digital";
+   Una página con su propio "metadata" (blog, reparación…) reemplaza el título y la descripción.
+   Si además define "openGraph", reemplaza TODO el de aquí: debe incluir su propia imagen */
+const TITULO = "Unión Digital: tecnología que pasa de mano en mano";
 const DESCRIPCION =
-  "Donar computadores para los niños es fácil: funcionen o no, los recogemos gratis en Bogotá y Soacha, los reparamos y los entregamos a estudiantes.";
-
+  "Unión Digital repara computadores y enseña tecnología a niños y colegios de Bogotá, Soacha y Cundinamarca.";
 /* Foto que sale al compartir el enlace por WhatsApp o redes */
 const FOTO = {
-  url: "/photos/donacioncomputadorescolegios.jpeg",
-  alt: "Estudiantes de un colegio usando computadores donados",
+  url: "/og/inicio.png",
+  alt: "Unión Digital: tecnología que pasa de mano en mano",
 };
 
 export const metadata = {
@@ -42,11 +43,13 @@ export const metadata = {
   description: DESCRIPCION,
   alternates: { canonical: "./" }, // cada página se señala a sí misma, no al inicio
   openGraph: { type: "website", locale: "es_CO", siteName: "Unión Digital", url: "./", title: TITULO, description: DESCRIPCION, images: [FOTO] },
-  twitter: { card: "summary_large_image", title: TITULO, description: DESCRIPCION, images: [FOTO] },
+  // Sin título, descripción ni foto: Next los toma del openGraph de cada página
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-  icons: {
-    icon: "/icons/uniondigitalicon.ico",
-  },
+  // Verificación de Google Search Console: no la borres o se pierde el acceso
+  verification: { google: "G0vVXgq-n4tgjzcYEXfkuI4NAHXCVXCpT0rG7jTb3uY" },
+  // El icono de la pestaña y de Google sale solo de app/favicon.ico y app/apple-icon.png: no lo declares aquí,
+  // quedaría repetido. No cambies su ruta: Google tarda días o semanas en volver a leerlo
 };
 
 /* Quién es la fundación: la ficha que leen los buscadores */
@@ -55,13 +58,14 @@ const FUNDACION = {
   "@graph": [
     {
       "@type": "NGO",
-      "@id": `${SITIO}/#fundacion`,
+      "@id": `${SITIO}/#organizacion`,
       name: "Unión Digital",
       legalName: "Fundación Ambiental Reciclando Unidos",
       taxID: "901.930.206",
       url: SITIO,
       logo: SITIO + LOGO,
       email: "hola@uniondigital.org",
+      telephone: "+573135410348",
       description: DESCRIPCION,
       address: {
         "@type": "PostalAddress",
@@ -71,6 +75,12 @@ const FUNDACION = {
         addressCountry: "CO",
       },
       areaServed: ["Bogotá", "Soacha", "Cundinamarca", "Cali"],
+      // Perfiles oficiales: los mismos que enlaza el sitio
+      sameAs: [
+        "https://www.instagram.com/fundacionuniondigital",
+        "https://www.linkedin.com/company/fundaci%C3%B3n-reciclando-unidos/",
+        "https://www.tiktok.com/@reciclandounidos",
+      ],
     },
     {
       "@type": "WebSite",
@@ -78,24 +88,23 @@ const FUNDACION = {
       name: "Unión Digital",
       url: SITIO,
       inLanguage: "es-CO",
-      publisher: { "@id": `${SITIO}/#fundacion` },
+      publisher: { "@id": `${SITIO}/#organizacion` },
     },
   ],
 };
 
 export default function RootLayout({ children }) {
-  CURSORS.forEach((c) =>
-    preload(encodeURI(`/assets/Cursor SVG/${c}.svg`), { as: "image" })
-  );
-
   return (
-    <html lang="es" className={`${asap.variable} ${patua.variable} h-full antialiased`}>
+    <html lang="es-CO" className={`${asap.variable} ${patua.variable} ${grotesk.variable} ${mono.variable} ${caveat.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans [&.is-transitioning]:pointer-events-none!">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FUNDACION) }} />
         <SmoothScroll />
-        <Navbar />
-        {children}
-        <Footer />
+        {/* En las páginas ya rediseñadas, todo queda dentro de una hoja con marco (ver .hoja en globals.css) */}
+        <div className="hoja flex flex-1 flex-col">
+          <Navbar />
+          {children}
+          <Footer />
+        </div>
       </body>
     </html>
   );

@@ -1,6 +1,8 @@
 /* Texto de los blogs. Lo usan el artículo público y el editor: lo que ves es lo que sale */
 .contenido-blog {
-  font-size: 1.125rem;
+  font-family: var(--font-ud);
+  color: var(--color-negro);
+  font-size: 1.15rem;
   line-height: 1.75;
   overflow-wrap: break-word;
 }
@@ -10,34 +12,36 @@
 }
 
 .contenido-blog :is(h2, h3, h4) {
-  font-family: var(--font-titulo, inherit);
-  font-weight: 400;
-  line-height: 1.15;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.2;
   text-wrap: balance;
+  scroll-margin-top: 4.5rem;
 }
 
-/* Título del artículo (h1). Solo el del blog: un "h1" suelto cambiaría todas las páginas */
-article>header>h1 {
-  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-  word-spacing: normal;
-  text-align: left;
-  margin-top: 0.35em;
+@media (min-width: 64rem) {
+  .contenido-blog :is(h2, h3, h4) {
+    scroll-margin-top: 2.5rem;
+  }
 }
 
+/* Subrayado grueso, como de resaltador. Lectura.jsx lo pinta al llegar al subtítulo */
 .contenido-blog h2 {
-  font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem);
-  margin-top: 1.7em;
+  width: fit-content;
+  padding-bottom: 0.3em;
+  background: linear-gradient(var(--color-amarillo), var(--color-amarillo)) 0 100% / 100% 0.32em no-repeat;
+  font-size: clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem);
+  letter-spacing: -0.02em;
+  margin-top: 1.9em;
 }
 
 .contenido-blog h3 {
-  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-  margin-top: 1.5em;
+  font-size: clamp(1.35rem, 1.25rem + 0.5vw, 1.6rem);
+  margin-top: 1.6em;
 }
 
 .contenido-blog h4 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
 .contenido-blog> :first-child {
@@ -45,25 +49,61 @@ article>header>h1 {
 }
 
 .contenido-blog :is(h2, h3, h4)+* {
-  margin-top: 0.6em;
+  margin-top: 0.7em;
 }
 
-.contenido-blog ul {
-  list-style: disc;
-  padding-left: 1.4em;
+/* Listas: viñeta cuadrada y números en su cajita */
+.contenido-blog :is(ul, ol) {
+  list-style: none;
 }
 
-.contenido-blog ol {
-  list-style: decimal;
-  padding-left: 1.5em;
+.contenido-blog li {
+  position: relative;
+  padding-left: 1.6em;
 }
 
-.contenido-blog li+li {
-  margin-top: 0.4em;
-}
-
+.contenido-blog li+li,
 .contenido-blog li> :is(ul, ol) {
-  margin-top: 0.4em;
+  margin-top: 0.5em;
+}
+
+.contenido-blog ul>li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0.1em;
+  width: 0.7em;
+  height: 0.7em;
+  border: 3px solid var(--color-negro);
+  background: var(--color-cian);
+}
+
+.contenido-blog ol>li {
+  min-height: 2.1rem;
+  padding-left: 3rem;
+}
+
+.contenido-blog ol>li+li {
+  margin-top: 0.8em;
+}
+
+/* "list-item" es el contador del navegador: respeta las listas que empiezan en otro número */
+.contenido-blog ol>li::before {
+  content: counter(list-item);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  border: 3px solid var(--color-negro);
+  background: var(--color-amarillo);
+  font-family: var(--font-tecnica);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .contenido-blog strong {
@@ -71,62 +111,70 @@ article>header>h1 {
 }
 
 .contenido-blog a {
+  color: var(--color-enlace);
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--color-coral);
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
+  text-underline-offset: 0.2em;
 }
 
 .contenido-blog a:hover {
-  text-decoration-color: currentColor;
+  color: var(--color-negro);
+  background: var(--color-amarillo);
 }
 
 .contenido-blog blockquote {
-  border-left: 4px solid var(--color-tinta);
-  padding-left: 1.1em;
-  font-size: 1.25rem;
+  margin-block: 2em;
+  border: 3px solid var(--color-negro);
+  background: var(--color-cian);
+  box-shadow: var(--shadow-dura-6);
+  padding: 1em 1.2em;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .contenido-blog img {
   display: block;
   max-width: 100%;
   height: auto;
-  margin-inline: auto;
-  border-radius: 1.25rem;
+  margin: 2em auto;
+  border: 3px solid var(--color-negro);
+  box-shadow: var(--shadow-dura-6);
 }
 
 .contenido-blog hr {
   border: 0;
-  border-top: 2px solid var(--color-concreto);
+  border-top: 3px solid var(--color-negro);
   margin-block: 2.5em;
 }
 
 .contenido-blog code {
-  background: var(--color-concreto);
-  border-radius: 0.3em;
-  padding: 0.1em 0.35em;
+  border: 2px solid var(--color-negro);
+  padding: 0.05em 0.35em;
+  font-family: var(--font-tecnica);
   font-size: 0.9em;
 }
 
 .contenido-blog pre {
-  background: var(--color-tinta);
-  color: var(--color-blanco);
-  border-radius: 1rem;
+  background: var(--color-negro);
+  color: var(--color-lienzo);
   padding: 1.2em;
   overflow-x: auto;
 }
 
 .contenido-blog pre code {
-  background: none;
+  border: 0;
   padding: 0;
 }
 
-/* Tablas: el borde redondeado va en la caja, que se desliza si la tabla no cabe */
+/* Tablas: el borde va en la caja, que se desliza si la tabla no cabe */
 .contenido-blog :is(.tabla, .tableWrapper) {
   overflow-x: auto;
-  border: 2px solid var(--color-tinta);
-  border-radius: 1.25rem;
-  background: var(--color-blanco);
+  margin-block: 1.75em;
+  border: 3px solid var(--color-negro);
+  background: var(--color-lienzo);
+  box-shadow: var(--shadow-dura-6);
 }
 
 .contenido-blog table {
@@ -142,21 +190,21 @@ article>header>h1 {
   padding: 0.85em 1.1em;
   text-align: left;
   vertical-align: top;
-  border: 0 solid var(--color-concreto);
+  border: 0 solid var(--color-negro);
 }
 
 .contenido-blog :is(th, td)+ :is(th, td) {
-  border-left-width: 1px;
+  border-left-width: 2px;
 }
 
 .contenido-blog tr+tr>*,
 .contenido-blog thead+tbody>tr:first-child>* {
-  border-top-width: 1px;
+  border-top-width: 2px;
 }
 
 .contenido-blog th {
   font-weight: 700;
-  background: var(--color-sol-100);
+  background: var(--color-amarillo);
 }
 
 /* Celular: cada fila es una ficha; la primera celda es su título */
@@ -164,8 +212,8 @@ article>header>h1 {
   .contenido-blog .tabla-fichas {
     overflow: visible;
     border: 0;
-    border-radius: 0;
     background: none;
+    box-shadow: none;
   }
 
   .contenido-blog .tabla-fichas :is(table, tbody, tr, th, td) {
@@ -181,37 +229,37 @@ article>header>h1 {
   }
 
   .contenido-blog .tabla-fichas tbody tr {
-    overflow: hidden;
-    border: 2px solid var(--color-tinta);
-    border-radius: 1.25rem;
-    background: var(--color-blanco);
+    margin-right: 6px;
+    border: 3px solid var(--color-negro);
+    background: var(--color-lienzo);
+    box-shadow: var(--shadow-dura-6);
   }
 
   .contenido-blog .tabla-fichas tbody tr+tr {
-    margin-top: 1rem;
+    margin-top: 1.25rem;
   }
 
   .contenido-blog .tabla-fichas tbody tr>* {
     min-width: 0;
-    padding: 0.7em 1.1em;
+    padding: 0.7em 1em;
     border-width: 0;
   }
 
   .contenido-blog .tabla-fichas tbody tr> :first-child {
     font-weight: 700;
-    background: var(--color-sol-100);
+    background: var(--color-amarillo);
   }
 
   .contenido-blog .tabla-fichas tbody tr> :not(:first-child) {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     gap: 0.75rem;
-    border-top-width: 1px;
+    border-top-width: 2px;
   }
 
   .contenido-blog .tabla-fichas tbody tr> :not(:first-child)::before {
     content: attr(data-columna);
-    color: var(--color-tinta-suave);
+    font-weight: 600;
   }
 }
 
@@ -222,7 +270,7 @@ article>header>h1 {
 }
 
 .contenido-blog .ProseMirror-selectednode {
-  outline: 3px solid var(--color-tinta);
+  outline: 3px solid var(--color-enlace);
   outline-offset: 3px;
 }
 

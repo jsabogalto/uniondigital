@@ -102,6 +102,37 @@
   /* stickers y badges que brotan */
   --ease-press: cubic-bezier(0.3, 0.7, 0.4, 1.5);
   /* teclas al soltarse (rebote) */
+  /* ── Guía nueva (designuniondigital.md): brutalista. La usan el inicio, el menú y el footer.
+     Los tokens de arriba siguen vivos para las páginas que aún no se rediseñan ── */
+  --color-cian: #66d9ef; /* acción principal */
+  --color-amarillo: #ffd93d; /* menú, bloques destacados */
+  --color-chicle: #ff6b9d; /* detalle, con medida */
+  --color-cemento: #d0d0d0; /* apagado, deshabilitado */
+  --color-lienzo: #ffffff;
+  --color-negro: #000000;
+  --color-enlace: #0000ee;
+
+  --font-ud: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-tecnica: var(--font-space-mono), "Courier New", monospace;
+  --font-nota: var(--font-caveat), cursive; /* solo anotaciones sueltas */
+
+  /* 40 px en celular, 48 en tableta grande, 56 desde 1280 px */
+  --text-ud-hero: clamp(2.5rem, 1.1rem + 3.1vw, 3.5rem);
+  --text-ud-hero--line-height: 1.1;
+  --text-ud-hero--letter-spacing: -0.02em;
+  --text-ud-h2: 2.5rem;
+  --text-ud-h2--line-height: 1.15;
+  --text-ud-h2--letter-spacing: -1px;
+  --text-ud-h3: 1.6rem;
+  --text-ud-h3--line-height: 1.3;
+  --text-ud-cuerpo: 1.15rem;
+  --text-ud-cuerpo--line-height: 1.7;
+
+  /* Sombras duras: sin difuminar y del tamaño de la pieza */
+  --shadow-dura-3: 3px 3px 0 0 #000;
+  --shadow-dura-4: 4px 4px 0 0 #000;
+  --shadow-dura-6: 6px 6px 0 0 #000;
+  --shadow-dura-8: 8px 8px 0 0 #000;
 }
 
 /* ── 2. Layout: un único ritmo para todo el sitio ───────────────────────────── */
@@ -120,10 +151,21 @@
   /* alto del Navbar fijo en celular */
 }
 
+/* Alto que ocupa el menú (sticky) al inicio de cada página */
+:root {
+  --nav-hueco: 5.5rem;
+}
+
 @media (min-width: 768px) {
   :root {
     --nav-h: 5.5rem;
     /* alto del Navbar fijo en PC (barra + línea dibujada) */
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-hueco: 6.75rem;
   }
 }
 
@@ -291,4 +333,75 @@
   &:hover {
     text-decoration-color: var(--color-tinta);
   }
+}
+
+/* ── 5. Tema brutalista (guía nueva) ────────────────────────────────────────── */
+
+/* Ancho de 1400 px con márgenes de 16 px (celular) y 48 px (desde 1024 px) */
+@utility contenedor-ud {
+  width: 100%;
+  max-width: 93.5rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 1024px) {
+    padding-inline: 3rem;
+  }
+}
+
+/* Papel cuadriculado: el fondo de la portada y de las secciones blancas */
+@utility papel-cuadros {
+  background-color: var(--color-lienzo);
+  background-image: linear-gradient(90deg, #f0f0f0 1px, transparent 1px), linear-gradient(#f0f0f0 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Pieza que se oprime: al pasar el cursor cae sobre su sombra. --caida = cuánto baja */
+@utility oprimible {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  &:hover {
+    transform: translate(var(--caida, 3px), var(--caida, 3px));
+    box-shadow: 0 0 0 0 #000;
+  }
+  &:active {
+    transform: translate(calc(var(--caida, 3px) + 1px), calc(var(--caida, 3px) + 1px));
+  }
+}
+
+/* La página como una hoja de papel: marco negro y sombra dura sobre cemento.
+   Se activa sola cuando la página usa el tema nuevo (<main className="tema-ud">).
+   El :not() descarta la página anterior, que Next deja escondida en el documento al navegar */
+body:has(main.tema-ud:not([style*="display"])) {
+  background: var(--color-cemento);
+}
+.hoja:has(> main.tema-ud:not([style*="display"])) {
+  @apply papel-cuadros border-4 border-negro shadow-dura-4 lg:shadow-dura-8;
+  width: calc(100% - 1rem);
+  max-width: 87.5rem;
+  margin: 0.375rem 0.625rem 0.75rem 0.375rem;
+  @media (min-width: 1024px) {
+    width: calc(100% - 3rem);
+    margin: 1rem auto 1.75rem;
+  }
+}
+
+/* Línea ondulada, como papel rasgado: separa la portada del resto */
+@utility onda {
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' fill='none' stroke='%23000' stroke-width='3'%3E%3Cpath d='M0 7c8-6 14-6 22 0s14 5 24 0 12-7 20-1 16 7 26 1 18-5 28 0'/%3E%3C/svg%3E") repeat-x;
+}
+
+/* Cinta adhesiva sobre una esquina */
+@utility cinta {
+  position: absolute;
+  z-index: 1;
+  width: 6rem;
+  height: 2rem;
+  background: color-mix(in srgb, var(--cinta, var(--color-amarillo)) 82%, transparent);
+  pointer-events: none;
+}
+
+.tema-ud :focus-visible {
+  outline: 3px solid var(--color-enlace);
+  outline-offset: 3px;
+  border-radius: 0;
 }

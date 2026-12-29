@@ -294,7 +294,7 @@ export default function Testimonios({
           {/* ── Cierre ── */}
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-2 pt-9 pb-5 text-center">
             <p className="text-lead font-semibold text-balance">¿Tienes un computador guardado? Funcione o no, lo recogemos gratis en Bogotá y Soacha.</p>
-            <DonateButton href="/#donar" label="Quiero donar mi computador" seed={63} />
+            <DonateButton href="/donar-computadores#donar" label="Quiero donar mi computador" seed={63} />
           </div>
         </div>
       </div>

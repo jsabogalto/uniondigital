@@ -41,14 +41,14 @@ function useDemorado(valor, ms) {
   return listo;
 }
 
-export default function MapaDireccion({ direccion, punto, onPunto }) {
+export default function MapaDireccion({ direccion, punto, onPunto, marco = "rounded-card border-[1.5px] border-tinta bg-cielo-100", nota = "text-small text-tinta-suave" }) {
   const [sinClave, setSinClave] = useState(!CLAVE);
   const buscada = useDemorado(direccion.trim(), 1100);
   const lista = buscada.length >= 8;
 
   return (
     <div className="mt-3">
-      <div className="relative h-52 overflow-hidden rounded-card border-[1.5px] border-tinta bg-cielo-100">
+      <div className={`relative h-52 overflow-hidden ${marco}`}>
         {!lista ? (
           <p className="text-small flex h-full items-center justify-center px-8 text-center">
             Escribe la dirección y aquí verás el punto en el mapa.
@@ -65,7 +65,7 @@ export default function MapaDireccion({ direccion, punto, onPunto }) {
         )}
       </div>
       {lista && (
-        <p className="text-small mt-2 text-tinta-suave">
+        <p className={`mt-2 ${nota}`}>
           {sinClave
             ? "¿El punto no es correcto? Agrega el barrio y la ciudad."
             : "Mueve el mapa hasta que el pin quede en tu puerta."}

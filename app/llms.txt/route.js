@@ -14,15 +14,16 @@ Unión Digital es una propuesta de la Fundación Ambiental Reciclando Unidos (NI
 - Quién puede donar: personas y empresas.
 - Qué se recibe: portátiles, computadores de escritorio, monitores y periféricos, funcionen o no.
 - Recolección: gratis, en casa u oficina, en Bogotá y Soacha.
-- Cómo se agenda: con el formulario de ${SITIO}/#donar
+- Cómo se agenda: con el formulario de ${SITIO}/donar-computadores#donar
 - Certificado: se envía entre 5 y 7 días hábiles después de la recolección.
 - A quién llega: estudiantes de primaria y secundaria, colegios y fundaciones sin ánimo de lucro en Bogotá, Soacha, otros municipios de Cundinamarca y Cali.
 - Qué pasa si no tiene arreglo: se desarma y se recicla de forma responsable.
 
 ## Páginas principales
 
-- [Donar un computador](${SITIO}/): formulario de donación, historias e impacto.
-- [Reparación de computadores a domicilio](${SITIO}/reparacion-solidaria): servicio pagado en Bogotá que ayuda a financiar las donaciones.
+- [La fundación](${SITIO}/): quiénes somos, qué hacemos y cómo nos sostenemos.
+- [Donar un computador](${SITIO}/donar-computadores): formulario de donación, historias e impacto.
+- [Mantenimiento de computadores a domicilio](${SITIO}/mantenimiento-de-computadores-a-domicilio): servicio pagado en Bogotá, con técnico en casa u oficina. El mantenimiento cuesta $130.000 por equipo; reparación, memoria RAM y disco SSD se cotizan antes de empezar. Ayuda a financiar las donaciones.
 - Contacto: hola@reciclandounidos.org
 `;
 

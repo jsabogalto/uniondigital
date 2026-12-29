@@ -23,7 +23,7 @@ const MENSAJE = "Hola, Unión Digital. Quiero más información.";
 
 const MENU = [
   {
-    href: "/reparacion-solidaria",
+    href: "/mantenimiento-de-computadores-a-domicilio",
     titulo: "Reparación responsable",
     descripcion: "Arreglamos tu computador a domicilio en Bogotá.",
     imagen: "/photos/donaciondecomputadoresenelcoleciosanmateo.jpeg",

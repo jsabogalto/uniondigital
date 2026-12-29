@@ -21,7 +21,7 @@ const DONAR = [
     pregunta: "¿Dónde puedo donar computadores en Bogotá?",
     respuesta:
       "En Unión Digital. No tienes que llevarlos a ningún lado: llenas el formulario y vamos por ellos a tu casa u oficina en Bogotá o Soacha. Después los reparamos y los entregamos a estudiantes, colegios y fundaciones que los necesitan.",
-    enlace: { href: "/#donar", texto: "Agendar la recolección" },
+    enlace: { href: "/donar-computadores#donar", texto: "Agendar la recolección" },
   },
   {
     pregunta: "¿Puedo donar un computador dañado o muy viejo?",

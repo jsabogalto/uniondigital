@@ -24,7 +24,7 @@ const CO2_T_PER_T = 2.01;
 const fmt = (n) => new Intl.NumberFormat("es-CO").format(n);
 
 /* ── Enlaces ───────────────────────────────────────────────────────────────── */
-const DONAR = "/#donar";
+const DONAR = "/donar-computadores#donar";
 const GUIA_EMPRESAS = "/blog/donacion-de-computadores-para-empresas-en-colombia-beneficios-y-requisitos";
 
 /* Cuando la página termina de subir hasta el formulario, le avisa que abra la donación

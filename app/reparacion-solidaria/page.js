@@ -23,7 +23,7 @@ const servicio = {
   url,
   description,
   areaServed: { "@type": "City", name: "Bogotá" },
-  provider: { "@type": "NGO", name: "Unión Digital", legalName: "Fundación Ambiental Reciclando Unidos", url: SITIO },
+  provider: { "@id": `${SITIO}/#organizacion` },
 };
 
 export default function ReparacionSolidariaPage() {
@@ -41,7 +41,7 @@ export default function ReparacionSolidariaPage() {
             href: "/reparacion-solidaria",
             label: "Reparar mi computador",
           }}
-          cta2={{ href: "/#donar", label: "Prefiero donarlo" }}
+          cta2={{ href: "/donar-computadores#donar", label: "Prefiero donarlo" }}
         />
       </div>
 

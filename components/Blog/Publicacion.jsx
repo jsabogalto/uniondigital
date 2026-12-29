@@ -1,71 +1,67 @@
 import Image from "next/image";
-import Link from "next/link";
-import DonateButton from "@/components/DonateButton/DonateButton";
-import { categoriaPorId } from "@/lib/blog/config";
+import Etiqueta from "@/components/ui/Etiqueta";
+import Titulo from "@/components/ui/Titulo";
+import { categoriaPorId, destinoDe, fechaLarga } from "@/lib/blog/config";
 import { conIndice } from "@/lib/blog/html";
+import Invitacion from "./Invitacion";
+import Lectura from "./Lectura";
 import Preguntas from "./Preguntas";
+import RutaMigas from "./RutaMigas";
 import "./contenido.css";
-
-const fecha = (iso) => new Intl.DateTimeFormat("es-CO", { dateStyle: "long", timeZone: "America/Bogota" }).format(new Date(iso));
 
 /* Artículo completo. Recibe lo que entrega la fábrica: crearContenido(tipo, datos) */
 export default function Publicacion({ contenido: c }) {
   const { contenido: html, indice } = conIndice(c.contenido); // ya viene limpio desde la base de datos
   const categoria = categoriaPorId(c.categoria);
-  const secciones = indice.filter((i) => i.nivel === 2);
+  const titulos = indice.filter((i) => i.nivel === 2);
+  const secciones = c.tipoInfo.indice && titulos.length >= 3 ? [...titulos, ...(c.preguntas?.length ? [{ id: "preguntas-frecuentes", texto: "Preguntas frecuentes" }] : [])] : [];
   const actualizado = c.publicado && c.actualizado?.slice(0, 10) !== c.publicado.slice(0, 10);
+  const migas = [{ href: "/", nombre: "Inicio" }, { href: "/blog", nombre: "Blog" }, categoria && { href: `/blog/categoria/${categoria.id}`, nombre: categoria.nombre }].filter(Boolean);
 
   return (
-    <article className="mx-auto w-full max-w-3xl">
-      <nav aria-label="Ruta" className="text-small flex flex-wrap gap-x-2">
-        <Link href="/" className="underline underline-offset-4">Inicio</Link> ›
-        <Link href="/blog" className="underline underline-offset-4">Blog</Link>
-        {categoria && <>› <Link href={`/blog/categoria/${categoria.id}`} className="underline underline-offset-4">{categoria.nombre}</Link></>}
-      </nav>
-
-      <header className="mt-6">
-        <p className="text-caption w-fit rounded-input px-2.5 py-1 font-semibold" style={{ background: c.tipoInfo.color }}>{c.tipoInfo.nombre}</p>
-        <h1 className="text-display mt-3 text-balance">{c.titulo}</h1>
-        <p className="text-lead mt-4 text-pretty">{c.resumen}</p>
-        <p className="text-small mt-4 text-tinta-suave">
-          Por {c.autor}
-          {c.publicado && <> · <time dateTime={c.publicado}>{fecha(c.publicado)}</time></>}
-          {actualizado && <> · Actualizado el <time dateTime={c.actualizado}>{fecha(c.actualizado)}</time></>}
-          {" "}· {c.minutosLectura} min de lectura
-        </p>
+    <article className="font-ud text-base leading-[1.6] text-negro">
+      <header className="pt-6 lg:pt-8">
+        <div className={`contenedor-ud grid items-center gap-10 ${c.portada ? "lg:grid-cols-[1.1fr_1fr] lg:gap-14" : ""}`}>
+          <div>
+            <RutaMigas migas={migas} />
+            <Etiqueta as="p" fondo={c.tipoInfo.fondo} className="mt-5">{c.tipoInfo.nombre}</Etiqueta>
+            <Titulo nivel="h1" talla="hero" className="mt-5 text-[2.1rem]! sm:text-ud-h2! xl:text-[2.85rem]!">{c.titulo}</Titulo>
+            <p className="mt-5 max-w-[40rem] text-ud-cuerpo text-pretty">{c.resumen}</p>
+            <p className="mt-5 font-tecnica text-[0.9rem] leading-relaxed">
+              Por <strong>{c.autor}</strong>
+              {c.publicado && <> · <time dateTime={c.publicado}>{fechaLarga(c.publicado)}</time></>}
+              {actualizado && <> · Actualizado el <time dateTime={c.actualizado}>{fechaLarga(c.actualizado)}</time></>}
+              {" "}· <span className="whitespace-nowrap">{c.minutosLectura} min de lectura</span>
+            </p>
+          </div>
+          {c.portada && (
+            <div className="relative mr-2 lg:rotate-1">
+              <Image
+                src={c.portada.url}
+                alt={c.portada.alt}
+                width={c.portada.ancho}
+                height={c.portada.alto}
+                preload
+                sizes="(min-width: 1024px) 620px, 94vw"
+                className="h-auto w-full border-3 border-negro bg-cemento shadow-dura-6 lg:shadow-dura-8"
+              />
+              <span aria-hidden="true" className="cinta -top-4 right-8 rotate-[8deg] [--cinta:var(--color-cian)]" />
+            </div>
+          )}
+        </div>
+        <div aria-hidden="true" className="onda mt-10 lg:mt-14" />
       </header>
 
-      {c.portada && (
-        <Image
-          src={c.portada.url}
-          alt={c.portada.alt}
-          width={c.portada.ancho}
-          height={c.portada.alto}
-          preload
-          sizes="(min-width: 800px) 768px, 92vw"
-          className="mt-8 h-auto w-full rounded-card border-2 border-tinta"
-        />
-      )}
+      <div className="pt-8 lg:pt-12">
+        <Lectura secciones={secciones} minutos={c.minutosLectura}>
+          <div className="border-y-3 border-negro bg-lienzo px-4 py-8 max-lg:-mx-4 lg:border-x-3 lg:px-14 lg:py-12 lg:shadow-dura-8">
+            <div className="contenido-blog mx-auto max-w-[44rem]" dangerouslySetInnerHTML={{ __html: html }} />
+          </div>
+          <Preguntas preguntas={c.preguntas} className="mt-14" />
+        </Lectura>
+      </div>
 
-      {c.tipoInfo.indice && secciones.length >= 3 && (
-        <nav aria-label="Contenido" className="mt-8 rounded-card bg-sol-100 p-5">
-          <p className="font-semibold">En esta página</p>
-          <ol className="mt-2 list-decimal space-y-1.5 pl-5">
-            {secciones.map((s) => <li key={s.id}><a href={`#${s.id}`} className="underline underline-offset-4">{s.texto}</a></li>)}
-            {c.preguntas?.length > 0 && <li><a href="#preguntas-frecuentes" className="underline underline-offset-4">Preguntas frecuentes</a></li>}
-          </ol>
-        </nav>
-      )}
-
-      <div className="contenido-blog mt-8" dangerouslySetInnerHTML={{ __html: html }} />
-
-      <Preguntas preguntas={c.preguntas} className="mt-14" />
-
-      <aside className="mt-14 rounded-card bg-menta-200 p-6 sm:p-8">
-        <p className="text-h3 font-titulo font-normal">¿Tienes un computador que ya no usas?</p>
-        <p className="mt-2">Lo recogemos gratis, lo reparamos y se lo entregamos a un estudiante que lo necesita.</p>
-        <DonateButton href="/#donar" label="Agendar la recolección" size="sm" className="mt-5" />
-      </aside>
+      <Invitacion destino={destinoDe(c)} />
     </article>
   );
 }
