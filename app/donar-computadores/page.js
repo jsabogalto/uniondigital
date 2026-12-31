@@ -10,6 +10,7 @@ import Preguntas from "@/components/Donar/Preguntas";
 import QueHacemosConTuEquipo from "@/components/Donar/QueHacemosConTuEquipo";
 import QueRecibimos, { Logros } from "@/components/Donar/QueRecibimos";
 import Efectos from "@/components/Inicio/Efectos";
+import EmpresasAColegios from "@/components/Donar/EmpresasAColegios";
 import { SITIO } from "@/lib/blog/config";
 
 /* Donar computadores — la página que trabaja la búsqueda "donar computadores".
@@ -60,6 +61,7 @@ export default function DonarComputadores() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(DATOS) }} />
       <HeroDonar />
       <Historias />
+      <EmpresasAColegios/>
       <PorQueDonar />
       <ComoDonar />
       <QueRecibimos />
